@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{%block title%}Home - Aditi Computer Education{%endblock%}
+{%block body%}
+
+
+<section class="px-6 py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <!-- Section Heading -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-sm font-semibold uppercase tracking-widest text-green-600">
+                Learn & Grow With Us
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-3">
+                Explore Our <span class="text-green-600">Popular Courses</span>
+            </h2>
+
+            <p class="text-slate-600 mt-4 text-base md:text-lg leading-relaxed">
+                Discover career-focused courses designed to build your skills,
+                boost your confidence, and prepare you for a successful future.
+            </p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="flex justify-center mb-8">
+            <form method="GET" class="flex w-full sm:max-w-md gap-2">
+                <input
+                    type="search"
+                    name="search"
+                    placeholder="Search courses..."
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500"
+                />
+
+                <button
+                    type="submit"
+                    class="px-6 py-3 bg-green-600 text-white font-medium rounded-xl hover:bg-green-700 transition duration-300"
+                >
+                    Search
+                </button>
+            </form>
+        </div>
+
+        
+
+
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    {% for course in courses %}
+    {% if course.published %}
+
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-green-500 hover:shadow-lg transition duration-300">
+
+        <!-- Course Image -->
+        <div class="h-48 overflow-hidden bg-slate-100">
+            <img
+                src="{{ course.image_url }}"
+                alt="{{ course.title }}"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            >
+        </div>
+
+        <!-- Content -->
+        <div class="p-6">
+
+            <!-- Title -->
+            <h3 class="text-xl font-bold text-slate-900 mb-3">
+                {{ course.title }}
+            </h3>
+
+            <!-- Duration -->
+            <p class="text-sm text-green-600 font-medium mb-3">
+                Duration: {{ course.duration }}
+            </p>
+
+            <!-- Description -->
+            <p class="text-sm text-slate-600 leading-6 line-clamp-2 mb-2">
+                {{ course.desc }}
+            </p>
+
+            <!-- Fee -->
+            <div class="border-t border-slate-100 pt-4 mb-2">
+                <strong>Fee</strong >
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl font-bold text-slate-900">
+                        ₹{{ course.discounted_price|floatformat:0 }}
+                    </span>
+
+                    {% if course.discount > 0 %}
+                    <span class="text-sm text-slate-400 line-through">
+                        ₹{{ course.price }}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Button -->
+            <a href="#"
+               class="block w-full text-center bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-xl transition duration-300">
+                View Details →
+            </a>
+
+        </div>
+    </div>
+
+    {% endif %}
+    {% empty %}
+
+    <p class="col-span-full text-center text-slate-500 py-10">
+        No courses available right now.
+    </p>
+
+    {% endfor %}
+
+</div>
+
+
+
+    </div>
+</section>
+
+
+{%endblock%}
