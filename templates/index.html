@@ -212,8 +212,222 @@
     {% endfor %}
 
 </div>
+    </div>
+</section>
+
+<section class="py-20">
+    <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+
+        <div class="relative">
+            <img
+                src="/static/images/hero.avif"
+                alt="Aditi Computer Education"
+                class="w-full h-[420px] object-cover rounded-2xl"
+            >
+        </div>
+
+        <div>
+            <span class="text-green-600 font-semibold uppercase tracking-widest text-sm">
+                Who We Are
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4">
+                Welcome to Aditi Computer Education
+            </h2>
+
+            <p class="text-gray-600 leading-7 mt-5">
+                Established in 1998 by our founder Umesh Maurya,
+                Aditi Computer Education has been committed to
+                providing quality computer education and practical
+                learning opportunities.
+            </p>
+
+            <p class="text-gray-600 leading-7 mt-4">
+                We believe that computer education is essential
+                for today's world. Our goal is to make technology
+                education accessible and help students develop
+                the skills they need for their careers.
+            </p>
+
+            <p class="text-gray-600 leading-7 mt-4">
+                From basic computer courses to programming and
+                web designing, we focus on practical knowledge,
+                experienced guidance and student success.
+            </p>
+
+            <a href="/courses"
+               class="inline-block mt-7 bg-green-600 hover:bg-green-700 text-white px-7 py-3 rounded-lg font-semibold transition">
+                Explore Our Courses
+            </a>
+        </div>
+    </div>
+</section>
+<section class="bg-green-50 py-16">
+    <div class="max-w-7xl mx-auto px-5">
+
+        <div class="text-center mb-12">
+            <span class="text-green-600 font-semibold uppercase text-sm tracking-widest">
+                Our Achievements
+            </span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">
+                Numbers That Define Our Journey
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+            <div class="bg-white p-7 rounded-xl text-center">
+                <h3 class="text-4xl font-bold text-green-600">25+</h3>
+                <p class="text-gray-600 mt-2">Years of Experience</p>
+            </div>
+
+            <div class="bg-white p-7 rounded-xl text-center">
+                <h3 class="text-4xl font-bold text-green-600">1000+</h3>
+                <p class="text-gray-600 mt-2">Students Trained</p>
+            </div>
+
+            <div class="bg-white p-7 rounded-xl text-center">
+                <h3 class="text-4xl font-bold text-green-600">10+</h3>
+                <p class="text-gray-600 mt-2">Professional Courses</p>
+            </div>
+
+            <div class="bg-white p-7 rounded-xl text-center">
+                <h3 class="text-4xl font-bold text-green-600">100%</h3>
+                <p class="text-gray-600 mt-2">Learning Focus</p>
+            </div>
+
+        </div>
+    </div>
+</section>
 
 
+<!-- Mission & Vision -->
+<section class="py-20">
+    <div class="max-w-7xl mx-auto px-5">
+
+        <div class="text-center mb-12">
+            <span class="text-green-600 font-semibold uppercase text-sm tracking-widest">
+                Our Purpose
+            </span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">
+                Mission & Vision
+            </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <div class="border border-gray-200 rounded-2xl p-8">
+                <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-2xl">
+                    🎯
+                </div>
+
+                <h3 class="text-2xl font-bold text-gray-900 mt-5">
+                    Our Mission
+                </h3>
+
+                <p class="text-gray-600 leading-7 mt-3">
+                    Our mission is to provide affordable and quality
+                    computer education with practical training so that
+                    every student can develop useful digital skills
+                    and become confident in the technology-driven world.
+                </p>
+            </div>
+
+            <div class="border border-gray-200 rounded-2xl p-8">
+                <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-2xl">
+                    🚀
+                </div>
+
+                <h3 class="text-2xl font-bold text-gray-900 mt-5">
+                    Our Vision
+                </h3>
+
+                <p class="text-gray-600 leading-7 mt-3">
+                    Our vision is to become a trusted center for
+                    computer education where students gain knowledge,
+                    build confidence and prepare themselves for
+                    better career opportunities.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Why Choose Us -->
+<section class="bg-gray-50 py-20">
+    <div class="max-w-7xl mx-auto px-5">
+
+        <div class="text-center mb-12">
+            <span class="text-green-600 font-semibold uppercase text-sm tracking-widest">
+                Why Choose Us
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">
+                Learn, Grow & Build Your Future
+            </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+            {% for item in features %}
+            <div class="bg-white p-7 rounded-xl border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-900">
+                    {{ item.title }}
+                </h3>
+                <p class="text-gray-600 mt-3 leading-7">
+                    {{ item.description }}
+                </p>
+            </div>
+            {% empty %}
+
+            <div class="bg-white p-7 rounded-xl border border-gray-100">
+                <h3 class="text-xl font-bold">Experienced Faculty</h3>
+                <p class="text-gray-600 mt-3">Learn from experienced teachers with proper guidance.</p>
+            </div>
+
+            <div class="bg-white p-7 rounded-xl border border-gray-100">
+                <h3 class="text-xl font-bold">Practical Training</h3>
+                <p class="text-gray-600 mt-3">Focus on hands-on learning and real-world computer skills.</p>
+            </div>
+
+            <div class="bg-white p-7 rounded-xl border border-gray-100">
+                <h3 class="text-xl font-bold">Career-Oriented Courses</h3>
+                <p class="text-gray-600 mt-3">Choose courses designed to develop useful professional skills.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CTA -->
+<section class="py-20">
+    <div class="max-w-5xl mx-auto px-5 text-center bg-green-600 rounded-3xl py-14 md:py-16">
+
+        <h2 class="text-3xl md:text-4xl font-bold text-white">
+            Ready to Start Your Learning Journey?
+        </h2>
+
+        <p class="text-green-50 mt-4 max-w-2xl mx-auto">
+            Join Aditi Computer Education and take the first step
+            towards a brighter future with computer education.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4 mt-8">
+            <a href="/admission/"
+               class="bg-white text-green-700 px-7 py-3 rounded-lg font-semibold hover:bg-green-50 transition">
+                Apply for Admission
+            </a>
+
+            <a href="/contact"
+               class="border border-white text-white px-7 py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+                Contact Us
+            </a>
+        </div>
 
     </div>
 </section>

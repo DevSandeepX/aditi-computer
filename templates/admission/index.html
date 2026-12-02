@@ -1,0 +1,239 @@
+
+{% extends "base.html" %}
+
+{% block title %}Online Admission - Aditi Computer Education{% endblock %}
+
+{% block body %}
+
+
+<section class="bg-green-50 py-14">
+    {% if messages %}
+    {% for message in messages %}
+        <div id="alert-message"
+             class="max-w-7xl mx-auto px-5 mt-4">
+
+            <div class="flex items-center justify-between gap-4 p-4 rounded-lg border border-green-200 bg-green-50 text-green-800">
+
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-5 h-5 text-green-600"
+                             fill="none" viewBox="0 0 24 24"
+                             stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+
+                    <p class="text-sm font-medium">
+                        {{ message }}
+                    </p>
+                </div>
+
+                <button type="button"
+                        onclick="this.closest('#alert-message').remove()"
+                        class="text-green-700 hover:text-green-900 text-2xl font-light leading-none"
+                        aria-label="Close alert">
+                    &times;
+                </button>
+
+            </div>
+        </div>
+    {% endfor %}
+{% endif %}
+    <div class="max-w-4xl mx-auto px-5 text-center">
+        <span class="text-green-600 font-semibold uppercase tracking-widest text-sm">
+            Join Our Institute
+        </span>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">
+            Online Admission Form
+        </h1>
+        <p class="text-gray-600 mt-3">
+            Start your learning journey with Aditi Computer Education.
+            Fill out the form below to apply for admission.
+        </p>
+    </div>
+</section>
+
+<section class="py-14 bg-white">
+    <div class="max-w-4xl mx-auto px-5">
+        <form action="/admission/" method="POST" class="space-y-10">
+            {% csrf_token %}
+
+            <!-- Student Information -->
+            <div class="space-y-6">
+                <div class="border-b pb-3">
+                    <h2 class="text-xl font-bold text-gray-900">
+                        01. Student Information
+                    </h2>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Enter your personal details.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Student Full Name *
+                        </label>
+                        <input type="text" name="full_name" required
+                            placeholder="Enter your full name"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Father's Name *
+                        </label>
+                        <input type="text" name="father_name" required
+                            placeholder="Enter father's name"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Date of Birth *
+                        </label>
+                        <input type="date" name="dob" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Gender *
+                        </label>
+                        <select name="gender" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="space-y-6">
+                <div class="border-b pb-3">
+                    <h2 class="text-xl font-bold text-gray-900">
+                        02. Contact Information
+                    </h2>
+                    <p class="text-sm text-gray-500 mt-1">
+                        How can we contact you?
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Mobile Number *
+                        </label>
+                        <input type="tel" name="phone" required
+                            pattern="[0-9]{10}" maxlength="10"
+                            placeholder="10 digit mobile number"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Email Address
+                        </label>
+                        <input type="email" name="email"
+                            placeholder="example@gmail.com"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Full Address *
+                        </label>
+                        <textarea name="address" required rows="3"
+                            placeholder="Village, Post, District, State..."
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Course Information -->
+            <div class="space-y-6">
+                <div class="border-b pb-3">
+                    <h2 class="text-xl font-bold text-gray-900">
+                        03. Course Information
+                    </h2>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Select the course you want to join.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Select Course *
+                        </label>
+                        <select name="course" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="">Choose a Course</option>
+                            {% for course in courses %}
+                                {% if course.published %}
+                                <option value="{{ course.id }}">
+                                    {{ course.title }}
+                                </option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Qualification *
+                        </label>
+                        <select name="qualification" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="">Select Qualification</option>
+                            <option value="High School">High School</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Graduate">Graduate</option>
+                            <option value="Post Graduate">Post Graduate</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Declaration -->
+            <div class="bg-green-50 border border-green-100 rounded-xl p-5">
+                <label class="flex items-start gap-3 text-sm text-gray-700">
+                    <input type="checkbox" name="declaration" required
+                        class="mt-1 accent-green-600">
+                    <span>
+                        I hereby declare that all the information provided
+                        above is true and correct to the best of my knowledge.
+                    </span>
+                </label>
+            </div>
+
+            <!-- Submit -->
+            <div class="flex flex-col sm:flex-row gap-4 items-center justify-between">
+                <p class="text-sm text-gray-500">
+                    Fields marked with * are required.
+                </p>
+
+                <button type="submit"
+                    class="w-full sm:w-auto px-8 py-3.5 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition">
+                    Submit Admission Form →
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}

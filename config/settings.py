@@ -44,6 +44,7 @@ if RENDER_HOST:
 
 INSTALLED_APPS = [
     'home.apps.HomeConfig',
+    'admission.apps.AdmissionConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

@@ -24,4 +24,5 @@ admin.site.index_title = "Welcome to Aditi Dashboard"
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('home.urls')),
+    path('admission/', include('admission.urls')),
 ]
